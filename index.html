@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Market — Торговый центр, Калининград</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --green-dark: #1a3c2a;
+            --green-primary: #2d6a4f;
+            --green-medium: #40916c;
+            --green-light: #52b788;
+            --green-lighter: #95d5b2;
+            --green-pale: #d8f3dc;
+            --green-bg: #f0faf4;
+            --gold: #c9a84c;
+            --gold-light: #e6d48a;
+            --white: #ffffff;
+            --off-white: #f8faf9;
+            --gray-50: #f5f7f6;
+            --gray-100: #e8ecea;
+            --gray-200: #d1d8d4;
+            --gray-400: #95a5a0;
+            --gray-600: #5a6b63;
+            --gray-800: #2d3631;
+            --shadow-sm: 0 1px 3px rgba(45, 106, 79, 0.08);
+            --shadow-md: 0 4px 16px rgba(45, 106, 79, 0.1);
+            --shadow-lg: 0 8px 32px rgba(45, 106, 79, 0.12);
+            --shadow-xl: 0 16px 48px rgba(45, 106, 79, 0.15);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --radius-xl: 28px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--gray-800);
+            background: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+            padding: 10px 0;
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .nav-logo-icon {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-light));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 20px;
+            box-shadow: 0 4px 12px rgba(45, 106, 79, 0.3);
+        }
+
+        .nav-logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--green-dark);
+        }
+
+        .navbar.scrolled .nav-logo-text {
+            color: var(--green-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--green-primary);
+            transition: width 0.3s;
+            border-radius: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--green-primary);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-medium));
+            color: white !important;
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600 !important;
+            font-size: 13px !important;
+            letter-spacing: 0.3px;
+            transition: transform 0.3s, box-shadow 0.3s !important;
+            box-shadow: 0 4px 16px rgba(45, 106, 79, 0.25);
+        }
+
+        .nav-cta::after {
+            display: none !important;
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(45, 106, 79, 0.35) !important;
+            color: white !important;
+        }
+
+        .mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        .mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--gray-800);
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(160deg, #f0faf4 0%, #e0f2e9 40%, #d0ecd9 100%);
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(45, 106, 79, 0.06) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(82, 183, 136, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 60% 80%, rgba(149, 213, 178, 0.1) 0%, transparent 40%);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.08;
+        }
+
+        .hero-decoration-1 {
+            width: 600px;
+            height: 600px;
+            background: var(--green-primary);
+            top: -200px;
+            right: -100px;
+            animation: float 8s ease-in-out infinite;
+        }
+
+        .hero-decoration-2 {
+            width: 400px;
+            height: 400px;
+            background: var(--green-light);
+            bottom: -100px;
+            left: -100px;
+            animation: float 6s ease-in-out infinite reverse;
+        }
+
+        .hero-decoration-3 {
+            width: 200px;
+            height: 200px;
+            background: var(--gold);
+            top: 40%;
+            right: 30%;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-30px) scale(1.05); }
+        }
+
+        .hero-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 120px 32px 80px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(45, 106, 79, 0.1);
+            border: 1px solid rgba(45, 106, 79, 0.15);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--green-primary);
+            margin-bottom: 24px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green-light);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.3); }
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(40px, 5vw, 64px);
+            font-weight: 700;
+            color: var(--green-dark);
+            line-height: 1.1;
+            margin-bottom: 8px;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, var(--green-medium), var(--green-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 18px;
+            color: var(--gray-600);
+            margin-bottom: 36px;
+            max-width: 480px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-medium));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 20px rgba(45, 106, 79, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(45, 106, 79, 0.4);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 32px;
+            background: white;
+            color: var(--green-primary);
+            border: 2px solid rgba(45, 106, 79, 0.2);
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--green-primary);
+            background: var(--green-pale);
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 32px;
+            border-top: 1px solid rgba(45, 106, 79, 0.1);
+        }
+
+        .hero-stat {
+            text-align: left;
+        }
+
+        .hero-stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--green-primary);
+        }
+
+        .hero-stat-label {
+            font-size: 13px;
+            color: var(--gray-400);
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .hero-visual {
+            position: relative;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            aspect-ratio: 4/3;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 32px;
+            background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+        }
+
+        .hero-image-overlay p {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .hero-floating-card {
+            position: absolute;
+            bottom: -20px;
+            left: -20px;
+            background: white;
+            padding: 18px 24px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .floating-card-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--green-pale);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .floating-card-text {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .floating-card-sub {
+            font-size: 12px;
+            color: var(--gray-400);
+            font-weight: 400;
+        }
+
+        /* ===== SECTIONS COMMON ===== */
+        .section {
+            padding: 100px 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--green-primary);
+            margin-bottom: 16px;
+        }
+
+        .section-tag::before,
+        .section-tag::after {
+            content: '';
+            width: 20px;
+            height: 1px;
+            background: var(--green-lighter);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(30px, 4vw, 44px);
+            font-weight: 700;
+            color: var(--green-dark);
+            line-height: 1.2;
+            margin-bottom: 16px;
+        }
+
+        .section-desc {
+            font-size: 16px;
+            color: var(--gray-600);
+            max-width: 560px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+
+        /* ===== ABOUT / FEATURES ===== */
+        .about {
+            background: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .feature-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--green-primary), var(--green-light));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            background: white;
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-6px);
+            border-color: rgba(45, 106, 79, 0.15);
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, var(--green-pale), rgba(149, 213, 178, 0.3));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        .accessibility {
+            background: linear-gradient(160deg, var(--green-dark) 0%, #143020 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .accessibility::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(82, 183, 136, 0.1) 0%, transparent 70%);
+        }
+
+        .accessibility .section-tag {
+            color: var(--green-lighter);
+        }
+
+        .accessibility .section-tag::before,
+        .accessibility .section-tag::after {
+            background: rgba(149, 213, 178, 0.3);
+        }
+
+        .accessibility .section-title {
+            color: white;
+        }
+
+        .accessibility .section-desc {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .access-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .access-item {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            text-align: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .access-item:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(82, 183, 136, 0.4);
+            transform: translateY(-4px);
+        }
+
+        .access-icon {
+            font-size: 36px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        .access-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            line-height: 1.5;
+        }
+
+        .access-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--green-light);
+        }
+
+        .access-status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green-light);
+            border-radius: 50%;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            background: var(--off-white);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            position: relative;
+            aspect-ratio: 4/3;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-item:first-child {
+            grid-row: span 2;
+            aspect-ratio: auto;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(26, 60, 42, 0.5) 0%, transparent 50%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        /* ===== SCHEDULE ===== */
+        .schedule {
+            background: white;
+        }
+
+        .schedule-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .schedule-card {
+            background: var(--gray-50);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+        }
+
+        .schedule-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .schedule-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .schedule-row:last-child {
+            border-bottom: none;
+        }
+
+        .schedule-row.today {
+            background: linear-gradient(135deg, rgba(45, 106, 79, 0.05), rgba(82, 183, 136, 0.05));
+            margin: 0 -16px;
+            padding: 14px 16px;
+            border-radius: var(--radius-sm);
+        }
+
+        .schedule-day {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .schedule-time {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--green-primary);
+            background: var(--green-pale);
+            padding: 4px 14px;
+            border-radius: 20px;
+        }
+
+        .contact-info-card {
+            background: linear-gradient(135deg, var(--green-primary), var(--green-medium));
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            color: white;
+        }
+
+        .contact-info-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .contact-item:last-child {
+            border-bottom: none;
+        }
+
+        .contact-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .contact-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .contact-value {
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .contact-value a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .contact-value a:hover {
+            opacity: 0.8;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews {
+            background: var(--gray-50);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            background: white;
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .review-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .review-card.featured {
+            border-color: var(--green-lighter);
+            background: linear-gradient(135deg, rgba(45, 106, 79, 0.02), rgba(149, 213, 178, 0.04));
+        }
+
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .review-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gray-800);
+        }
+
+        .review-meta {
+            font-size: 12px;
+            color: var(--gray-400);
+            margin-top: 2px;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            margin-bottom: 14px;
+        }
+
+        .review-star {
+            color: #f5a623;
+            font-size: 14px;
+        }
+
+        .review-text {
+            font-size: 14px;
+            color: var(--gray-600);
+            line-height: 1.7;
+        }
+
+        .review-text.truncated {
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .review-expand {
+            display: inline-block;
+            color: var(--green-primary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            border: none;
+            background: none;
+            padding: 0;
+        }
+
+        .review-expand:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== MAP ===== */
+        .map-section {
+            position: relative;
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            background: var(--gray-100);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: saturate(0.8) contrast(1.1);
+        }
+
+        .map-overlay-card {
+            position: absolute;
+            top: 50%;
+            left: 40px;
+            transform: translateY(-50%);
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-xl);
+            max-width: 340px;
+            z-index: 10;
+        }
+
+        .map-overlay-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--green-dark);
+            margin-bottom: 12px;
+        }
+
+        .map-overlay-address {
+            font-size: 14px;
+            color: var(--gray-600);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .map-overlay-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, var(--green-primary), var(--green-medium));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .map-overlay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(45, 106, 79, 0.3);
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            background: var(--green-dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand {
+            max-width: 280px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.7;
+        }
+
+        .footer-heading {
+            font-size: 14px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 20px;
+            color: var(--green-lighter);
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-copyright {
+            font-size: 13px;
+            color: rgba(255,255,255,0.4);
+        }
+
+        /* ===== SCROLL ANIMATIONS ===== */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== LIGHTBOX ===== */
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.9);
+            z-index: 9999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .lightbox img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: var(--radius-md);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 24px;
+            right: 24px;
+            width: 48px;
+            height: 48px;
+            background: rgba(255,255,255,0.1);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+
+        .lightbox-close:hover {
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+                text-align: center;
+            }
+
+            .hero-subtitle {
+                margin: 0 auto 36px;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                max-width: 560px;
+                margin: 0 auto;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .access-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .schedule-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 24px;
+                z-index: 999;
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .nav-links a {
+                font-size: 18px;
+            }
+
+            .mobile-toggle {
+                display: flex;
+                z-index: 1000;
+            }
+
+            .mobile-toggle.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 5px);
+            }
+            .mobile-toggle.active span:nth-child(2) {
+                opacity: 0;
+            }
+            .mobile-toggle.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -5px);
+            }
+
+            .hero-container {
+                padding: 100px 20px 60px;
+            }
+
+            .hero-floating-card {
+                display: none;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item:first-child {
+                grid-row: span 1;
+                aspect-ratio: 4/3;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .access-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .map-overlay-card {
+                position: relative;
+                top: auto;
+                left: auto;
+                transform: none;
+                max-width: 100%;
+                border-radius: 0;
+                margin-bottom: 0;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-stats {
+                flex-direction: column;
+                gap: 16px;
+                align-items: center;
+            }
+
+            .access-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">
+                <div class="nav-logo-icon">🌿</div>
+                <span class="nav-logo-text">Green Market</span>
+            </a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">О нас</a></li>
+                <li><a href="#accessibility">Доступность</a></li>
+                <li><a href="#gallery">Фото</a></li>
+                <li><a href="#schedule">График</a></li>
+                <li><a href="#reviews">Отзывы</a></li>
+                <li><a href="#contacts" class="nav-cta">Контакты</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="Меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg-pattern"></div>
+        <div class="hero-decoration hero-decoration-1"></div>
+        <div class="hero-decoration hero-decoration-2"></div>
+        <div class="hero-decoration hero-decoration-3"></div>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    Торговый центр в Калининграде
+                </div>
+                <h1 class="hero-title">
+                    <span>Green Market</span><br>
+                    Свежесть каждый день
+                </h1>
+                <p class="hero-subtitle">
+                    Ваш любимый рынок с широким выбором качественных продуктов, мяса, сухофруктов и многого другого по доступным ценам.
+                </p>
+                <div class="hero-actions">
+                    <a href="#schedule" class="btn-primary">
+                        🕐 График работы
+                    </a>
+                    <a href="#gallery" class="btn-secondary">
+                        📸 Посмотреть фото
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">50+</div>
+                        <div class="hero-stat-label">Торговых мест</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">12</div>
+                        <div class="hero-stat-label">Часов работы</div>
+                    </div>
+                    <div class="hero-stat">
+                        <div class="hero-stat-number">4.6★</div>
+                        <div class="hero-stat-label">Средний рейтинг</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-image-wrapper">
+                    <img src="https://avatars.mds.yandex.net/get-altay/15439859/2a00000194b1dfcc3b70c6f2fd78eb15ab62/XXXL" alt="Green Market — торговый центр" loading="eager">
+                    <div class="hero-image-overlay">
+                        <p>📍 ул. Генерала Челнокова, 21</p>
+                    </div>
+                </div>
+                <div class="hero-floating-card">
+                    <div class="floating-card-icon">🥩</div>
+                    <div>
+                        <div class="floating-card-text">Свежее мясо ежедневно</div>
+                        <div class="floating-card-sub">Говядина, свинина, баранина</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section about" id="about">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag">О нас</div>
+                <h2 class="section-title">Почему выбирают Green Market?</h2>
+                <p class="section-desc">Большой выбор качественных продуктов по доступным ценам в самом сердце Калининграда</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🥩</div>
+                    <h3 class="feature-title">Мясной павильон</h3>
+                    <p class="feature-desc">Отличный выбор мяса: говядина, свинина, баранина, конина. Свежий фарш каждый день. Широкий ассортимент от проверенных поставщиков.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🥜</div>
+                    <h3 class="feature-title">Орехи и сухофрукты</h3>
+                    <p class="feature-desc">Огромный выбор орехов, сухофруктов и восточных сладостей. Идеальное место для покупки натуральных и полезных лакомств.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">Доступные цены</h3>
+                    <p class="feature-desc">Продукты высокого качества по справедливым ценам. Множество торговых мест с конкурентными предложениями для покупателей.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">🧀</div>
+                    <h3 class="feature-title">Широкий выбор</h3>
+                    <p class="feature-desc">Молочные продукты, колбасы, деликатесы, санкционные товары — всё в одном месте. Удобные торговые ряды с разнообразным ассортиментом.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">✅</div>
+                    <h3 class="feature-title">Качество продукции</h3>
+                    <p class="feature-desc">Все товары проходят контроль качества. Мы дорожим репутацией и предлагаем нашим покупателям только свежие и проверенные продукты.</p>
+                </div>
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-icon">♿</div>
+                    <h3 class="feature-title">Полная доступность</h3>
+                    <p class="feature-desc">Лифт, автоматические двери, специальные туалеты и удобный вход для людей на инвалидных колясках. Комфорт для каждого посетителя.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACCESSIBILITY -->
+    <section class="section accessibility" id="accessibility">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag">Доступность</div>
+                <h2 class="section-title">Комфорт для каждого посетителя</h2>
+                <p class="section-desc">Мы создали все условия для удобного посещения нашего торгового центра</p>
+            </div>
+
+            <div class="access-grid">
+                <div class="access-item animate-on-scroll">
+                    <span class="access-icon">🚻</span>
+                    <span class="access-label">Туалет для людей<br>с инвалидностью</span>
+                    <span class="access-status">
+                        <span class="access-status-dot"></span>
+                        Доступно
+                    </span>
+                </div>
+                <div class="access-item animate-on-scroll">
+                    <span class="access-icon">🚪</span>
+                    <span class="access-label">Автоматическая<br>дверь</span>
+                    <span class="access-status">
+                        <span class="access-status-dot"></span>
+                        Доступно
+                    </span>
+                </div>
+                <div class="access-item animate-on-scroll">
+                    <span class="access-icon">🛗</span>
+                    <span class="access-label">Лифт</span>
+                    <span class="access-status">
+                        <span class="access-status-dot"></span>
+                        Доступно
+                    </span>
+                </div>
+                <div class="access-item animate-on-scroll">
+                    <span class="access-icon">♿</span>
+                    <span class="access-label">Вход на<br>инвалидной коляске</span>
+                    <span class="access-status">
+                        <span class="access-status-dot"></span>
+                        Доступно
+                    </span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="section gallery" id="gallery">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag">Галерея</div>
+                <h2 class="section-title">Фото торгового центра</h2>
+                <p class="section-desc">Посмотрите, как выглядит Green Market</p>
+            </div>
+
+            <div class="gallery-grid animate-on-scroll">
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://avatars.mds.yandex.net/get-altay/15439859/2a00000194b1dfcc3b70c6f2fd78eb15ab62/XXXL" alt="Green Market — фото 1" loading="lazy">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://avatars.mds.yandex.net/get-altay/13071651/2a000001931234c4b816c46bd2fa6e85cee8/XXXL" alt="Green Market — фото 2" loading="lazy">
+                    <div class="gallery-overlay"></div>
+                </div>
+                <div class="gallery-item" onclick="openLightbox(this)">
+                    <img src="https://avatars.mds.yandex.net/get-altay/14922087/2a00000194b1dfc0a504426c4952083643bd/XXXL" alt="Green Market — фото 3" loading="lazy">
+                    <div class="gallery-overlay"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+        <img src="" alt="Увеличенное фото" id="lightboxImg">
+    </div>
+
+    <!-- SCHEDULE & CONTACTS -->
+    <section class="section schedule" id="schedule">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag">График работы</div>
+                <h2 class="section-title">Мы работаем для вас</h2>
+                <p class="section-desc">Удобный график работы без выходных</p>
+            </div>
+
+            <div class="schedule-wrapper animate-on-scroll">
+                <div class="schedule-card">
+                    <div class="schedule-card-title">🕐 Расписание</div>
+                    <div class="schedule-row" data-day="1">
+                        <span class="schedule-day">Понедельник</span>
+                        <span class="schedule-time">08:00 – 20:00</span>
+                    </div>
+                    <div class="schedule-row" data-day="2">
+                        <span class="schedule-day">Вторник</span>
+                        <span class="schedule-time">08:00 – 20:00</span>
+                    </div>
+                    <div class="schedule-row" data-day="3">
+                        <span class="schedule-day">Среда</span>
+                        <span class="schedule-time">08:00 – 20:00</span>
+                    </div>
+                    <div class="schedule-row" data-day="4">
+                        <span class="schedule-day">Четверг</span>
+                        <span class="schedule-time">08:00 – 20:00</span>
+                    </div>
+                    <div class="schedule-row" data-day="5">
+                        <span class="schedule-day">Пятница</span>
+                        <span class="schedule-time">08:00 – 20:00</span>
+                    </div>
+                    <div class="schedule-row" data-day="6">
+                        <span class="schedule-day">Суббота</span>
+                        <span class="schedule-time">08:00 – 20:00</span>
+                    </div>
+                    <div class="schedule-row" data-day="0">
+                        <span class="schedule-day">Воскресенье</span>
+                        <span class="schedule-time">08:00 – 20:00</span>
+                    </div>
+                </div>
+
+                <div class="contact-info-card" id="contacts">
+                    <div class="contact-info-title">📞 Контакты</div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <div class="contact-label">Адрес</div>
+                            <div class="contact-value">ул. Генерала Челнокова, 21,<br>Калининград</div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <div class="contact-label">Телефон</div>
+                            <div class="contact-value">
+                                <a href="tel:+74012310686">+7 (4012) 31-06-86</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">🕐</div>
+                        <div>
+                            <div class="contact-label">Ежедневно</div>
+                            <div class="contact-value">08:00 – 20:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="section reviews" id="reviews">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <div class="section-tag">Отзывы</div>
+                <h2 class="section-title">Что говорят наши покупатели</h2>
+                <p class="section-desc">Реальные отзывы посетителей Green Market</p>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card featured animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar" style="background: linear-gradient(135deg, #2d6a4f, #52b788);">Я</div>
+                        <div>
+                            <div class="review-name">Ян</div>
+                            <div class="review-meta">109 отзывов · 9 апреля</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                    </div>
+                    <div class="review-text">
+                        Да, точно то место, где купить орешки, сухофрукты (только не мёд).
+                    </div>
+                </div>
+
+                <div class="review-card animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar" style="background: linear-gradient(135deg, #c9a84c, #e6d48a);">I</div>
+                        <div>
+                            <div class="review-name">Inna Shevchuk</div>
+                            <div class="review-meta">4 отзыва · 14 марта</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                    </div>
+                    <div class="review-text">
+                        Обожаю этот рынок.
+                    </div>
+                </div>
+
+                <div class="review-card animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar" style="background: linear-gradient(135deg, #4a7c59, #7fb08e);">Е</div>
+                        <div>
+                            <div class="review-name">Евгений Попович</div>
+                            <div class="review-meta">65 подписчиков · 3 марта</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                    </div>
+                    <div class="review-text">
+                        Много интересных товаров по доступным ценам.
+                    </div>
+                </div>
+
+                <div class="review-card animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar" style="background: linear-gradient(135deg, #1a3c2a, #40916c);">Н</div>
+                        <div>
+                            <div class="review-name">Николай Щелованов</div>
+                            <div class="review-meta">18 отзывов · 25 февраля</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                    </div>
+                    <div class="review-text truncated" id="review1">
+                        Нравится этот магазин. Очень большой выбор продуктов. Цены нормальные. Продукты качественные. Чаще всего захожу в мясной отдел за фаршем, говядиной свининой. Жена любит покупать молочную продукцию и сыры. Рекомендую!
+                    </div>
+                    <button class="review-expand" onclick="expandReview('review1', this)">Ещё</button>
+                </div>
+
+                <div class="review-card animate-on-scroll">
+                    <div class="review-header">
+                        <div class="review-avatar" style="background: linear-gradient(135deg, #52b788, #95d5b2);">Е</div>
+                        <div>
+                            <div class="review-name">Евгений Татаринов</div>
+                            <div class="review-meta">9 подписчиков · 21 февраля</div>
+                        </div>
+                    </div>
+                    <div class="review-stars">
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                        <span class="review-star">★</span>
+                    </div>
+                    <div class="review-text truncated" id="review2">
+                        По сути это рынок с торговыми рядами. Неплохой мясной павильон, выбор хороший, можно найти хорошую баранину, конину. Несколько торговых мест с так называемой "санкционкой". В целом приятное место для шопинга.
+                    </div>
+                    <button class="review-expand" onclick="expandReview('review2', this)">Ещё</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAP -->
+    <section class="map-section" id="map">
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2296.5!2d20.508!3d54.7104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTTCsDQyJzM3LjQiTiAyMMKwMzAnMjkuMCJF!5e0!3m2!1sru!2sru!4v1700000000000!5m2!1sru!2sru" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Green Market на карте"></iframe>
+        </div>
+        <div class="container" style="position: relative; z-index: 10; margin-top: -80px; padding-bottom: 60px;">
+            <div class="map-overlay-card">
+                <div class="map-overlay-title">Green Market</div>
+                <div class="map-overlay-address">
+                    ул. Генерала Челнокова, 21<br>
+                    Калининград, Калининградская область
+                </div>
+                <a href="https://yandex.ru/maps/?pt=20.508056,54.710400&z=16&l=map" target="_blank" rel="noopener" class="map-overlay-btn">
+                    📍 Построить маршрут
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        🌿 Green Market
+                    </div>
+                    <p class="footer-desc">
+                        Ваш любимый торговый центр в Калининграде с широким выбором свежих продуктов по доступным ценам. Работаем ежедневно с 8:00 до 20:00.
+                    </p>
+                </div>
+                <div>
+                    <div class="footer-heading">Навигация</div>
+                    <ul class="footer-links">
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#gallery">Фото</a></li>
+                        <li><a href="#schedule">График</a></li>
+                        <li><a href="#reviews">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">Контакты</div>
+                    <ul class="footer-links">
+                        <li><a href="tel:+74012310686">+7 (4012) 31-06-86</a></li>
+                        <li><a href="#contacts">ул. Генерала Челнокова, 21</a></li>
+                        <li><a href="#map">Построить маршрут</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <div class="footer-heading">График</div>
+                    <ul class="footer-links">
+                        <li><a href="#schedule">Пн–Вс: 08:00–20:00</a></li>
+                        <li><a href="#accessibility">Доступность</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span class="footer-copyright">© 2026 Green Market. Все права защищены.</span>
+                <span class="footer-copyright">Калининград, ул. Генерала Челнокова, 21</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        let lastScroll = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            lastScroll = currentScroll;
+        });
+
+        // Mobile menu
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Highlight today in schedule
+        const today = new Date().getDay();
+        document.querySelectorAll('.schedule-row').forEach(row => {
+            if (parseInt(row.dataset.day) === today) {
+                row.classList.add('today');
+                const dayEl = row.querySelector('.schedule-day');
+                dayEl.textContent += ' (сегодня)';
+            }
+        });
+
+        // Lightbox
+        function openLightbox(element) {
+            const img = element.querySelector('img');
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightboxImg');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLightbox();
+        });
+
+        // Expand review
+        function expandReview(id, btn) {
+            const el = document.getElementById(id);
+            if (el.classList.contains('truncated')) {
+                el.classList.remove('truncated');
+                btn.textContent = 'Свернуть';
+            } else {
+                el.classList.add('truncated');
+                btn.textContent = 'Ещё';
+            }
+        }
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
